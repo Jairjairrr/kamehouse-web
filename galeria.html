@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e0f12">
+  <meta name="color-scheme" content="dark">
+  <title>Galería · Kamehouse</title>
+  <meta name="description" content="Mira cómo se entrena en Kamehouse: clases, profesores y momentos del dojo.">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="galeria">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html"><img class="brand__mark brand__mark--3d" src="assets/img/kame-mark-white.svg" alt=""><span class="brand__text"><span class="brand__name">Kamehouse</span><span class="brand__sub">Artes Marciales</span></span></a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav__link" data-nav="home" href="index.html">Inicio</a>
+        <a class="nav__link" data-nav="disciplinas" href="disciplinas.html">Disciplinas</a>
+        <a class="nav__link" data-nav="horarios" href="horarios.html">Horarios</a>
+        <a class="nav__link" data-nav="equipo" href="equipo.html">Equipo</a>
+        <a class="nav__link" data-nav="galeria" href="galeria.html">Galería</a>
+        <a class="nav__link" data-nav="contacto" href="contacto.html">Contacto</a>
+      </nav>
+      <a class="btn header-cta" href="contacto.html">Clase de prueba <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="menu-movil" data-mobile-menu data-open="false">
+    <nav class="mobile-menu__nav" aria-label="Navegación móvil">
+      <a class="mobile-menu__link" data-nav="home" href="index.html">Inicio</a>
+      <a class="mobile-menu__link" data-nav="disciplinas" href="disciplinas.html">Disciplinas</a>
+      <a class="mobile-menu__link" data-nav="horarios" href="horarios.html">Horarios</a>
+      <a class="mobile-menu__link" data-nav="equipo" href="equipo.html">Equipo</a>
+      <a class="mobile-menu__link" data-nav="galeria" href="galeria.html">Galería</a>
+      <a class="mobile-menu__link" data-nav="contacto" href="contacto.html">Contacto</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="tel:+593979378075">+593 97 937 8075</a>
+      <a href="tel:+593984393678">+593 98 439 3678</a>
+      <span>hola@kamehouse.example · <a href="https://maps.app.goo.gl/FYrnHcYT5rGhs5Cv9" target="_blank" rel="noopener">Otavalo, Ecuador ↗</a></span>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <section class="page-hero" data-index="04">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><span>Galería</span></div>
+        <p class="eyebrow">Quiénes somos</p>
+        <h1 class="display display--lg">El <span class="accent">equipo.</span></h1>
+        <p class="lead">Las caras detrás de Kamehouse. Aquí están quienes sostienen el dojo y llevan adelante cada entrenamiento.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-grid" data-stagger>
+          <button class="gallery-item gallery-item--duo" type="button" data-gallery-trigger data-caption="El equipo · Kamehouse" data-full="assets/img/equipo-01.jpg" data-reveal>
+            <img src="assets/img/equipo-01.jpg" alt="Foto del equipo de Kamehouse" loading="lazy">
+            <span class="gallery-item__label">El equipo</span>
+          </button>
+          <button class="gallery-item gallery-item--duo" type="button" data-gallery-trigger data-caption="Cabecillas · Kamehouse" data-full="assets/img/equipo-02.jpg" data-reveal>
+            <img src="assets/img/equipo-02.jpg" alt="Foto de las cabecillas del equipo" loading="lazy">
+            <span class="gallery-item__label">Cabecillas</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <div data-reveal><p class="eyebrow" style="color:rgba(255,255,255,.8)">Tu turno</p><h2 class="display display--lg">Sal en la próxima foto.</h2></div>
+        <a class="btn btn--light" href="contacto.html" data-reveal>Reservar clase <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" data-lightbox data-open="false" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox__close" type="button" data-lb-close aria-label="Cerrar imagen">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img data-lb-image src="assets/img/photo-placeholder.svg" alt="">
+      <figcaption class="lightbox__caption"><span data-lb-caption></span><span>Pulsa Esc para cerrar</span></figcaption>
+    </figure>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="index.html"><img class="brand__mark brand__mark--3d" src="assets/img/kame-mark-white.svg" alt=""><span class="brand__text"><span class="brand__name">Kamehouse</span><span class="brand__sub">Artes Marciales</span></span></a><p class="card__text" style="margin-top:1.25rem">Disciplina, respeto y resistencia. Un lugar para crecer, dentro y fuera del tatami.</p></div>
+      <div><p class="footer-title">Explorar</p><ul class="footer-list"><li><a href="disciplinas.html">Disciplinas</a></li><li><a href="horarios.html">Horarios</a></li><li><a href="equipo.html">Equipo</a></li><li><a href="galeria.html">Galería</a></li></ul></div>
+      <div><p class="footer-title">Contacto</p><ul class="footer-list"><li><a href="tel:+593979378075">+593 97 937 8075</a></li><li><a href="tel:+593984393678">+593 98 439 3678</a></li><li><a href="mailto:hola@kamehouse.example">hola@kamehouse.example</a></li><li><a href="https://maps.app.goo.gl/FYrnHcYT5rGhs5Cv9" target="_blank" rel="noopener">Otavalo, Ecuador ↗</a></li></ul></div>
+      <div><p class="footer-title">Síguenos</p><ul class="footer-list"><li><a href="https://www.instagram.com/club_kame_house?jplx=MWlhYjFtcDIycWY3Zg==" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/people/Club-Kame-House-Fight/61575403539222/?locale=es_LA" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://www.tiktok.com/@kamehouse831" target="_blank" rel="noopener">TikTok ↗</a></li><li><a href="https://wa.me/593979378075" target="_blank" rel="noopener">WhatsApp ↗</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year>2026</span> Kamehouse · Academia de artes marciales</span><span>Hecho con disciplina.</span></div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

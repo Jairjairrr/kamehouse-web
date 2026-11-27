@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e0f12">
+  <meta name="color-scheme" content="dark">
+  <title>Horarios · Kamehouse</title>
+  <meta name="description" content="Horarios de Kamehouse: Kickboxing, Sanda, Wushu, Box y MMA para niños, adultos y niveles avanzados.">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="horarios">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html"><img class="brand__mark brand__mark--3d" src="assets/img/kame-mark-white.svg" alt=""><span class="brand__text"><span class="brand__name">Kamehouse</span><span class="brand__sub">Artes Marciales</span></span></a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav__link" data-nav="home" href="index.html">Inicio</a>
+        <a class="nav__link" data-nav="disciplinas" href="disciplinas.html">Disciplinas</a>
+        <a class="nav__link" data-nav="horarios" href="horarios.html">Horarios</a>
+        <a class="nav__link" data-nav="equipo" href="equipo.html">Equipo</a>
+        <a class="nav__link" data-nav="galeria" href="galeria.html">Galería</a>
+        <a class="nav__link" data-nav="contacto" href="contacto.html">Contacto</a>
+      </nav>
+      <a class="btn header-cta" href="contacto.html">Clase de prueba <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="menu-movil" data-mobile-menu data-open="false">
+    <nav class="mobile-menu__nav" aria-label="Navegación móvil">
+      <a class="mobile-menu__link" data-nav="home" href="index.html">Inicio</a>
+      <a class="mobile-menu__link" data-nav="disciplinas" href="disciplinas.html">Disciplinas</a>
+      <a class="mobile-menu__link" data-nav="horarios" href="horarios.html">Horarios</a>
+      <a class="mobile-menu__link" data-nav="equipo" href="equipo.html">Equipo</a>
+      <a class="mobile-menu__link" data-nav="galeria" href="galeria.html">Galería</a>
+      <a class="mobile-menu__link" data-nav="contacto" href="contacto.html">Contacto</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="tel:+593979378075">+593 97 937 8075</a>
+      <a href="tel:+593984393678">+593 98 439 3678</a>
+      <span>hola@kamehouse.example · <a href="https://maps.app.goo.gl/FYrnHcYT5rGhs5Cv9" target="_blank" rel="noopener">Otavalo, Ecuador ↗</a></span>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <section class="page-hero" data-index="02">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><span>Horarios</span></div>
+        <p class="eyebrow">Semana tipo</p>
+        <h1 class="display display--lg">Elige tu <span class="accent">momento.</span></h1>
+        <p class="lead">Clases para niños, adultos y niveles avanzados. Los horarios son placeholders: rellénalos con los reales de la academia.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filters" data-filters role="tablist" aria-label="Filtrar clases">
+          <span class="filters__indicator" aria-hidden="true"></span>
+          <button class="filter-btn" type="button" role="tab" data-filter="all" aria-selected="true">Todas</button>
+          <button class="filter-btn" type="button" role="tab" data-filter="ninos" aria-selected="false">Niños</button>
+          <button class="filter-btn" type="button" role="tab" data-filter="adultos" aria-selected="false">Adultos</button>
+          <button class="filter-btn" type="button" role="tab" data-filter="avanzado" aria-selected="false">Avanzado</button>
+        </div>
+
+        <div class="schedule-list" data-stagger>
+          <div class="schedule-row" data-filter-item="ninos" data-reveal>
+            <span class="schedule-row__day">Lunes</span><span class="schedule-row__name">Wushu · Iniciación</span><span class="schedule-row__meta">Sala principal · 45 min</span><span class="schedule-row__time">17:00</span>
+          </div>
+          <div class="schedule-row" data-filter-item="ninos" data-reveal>
+            <span class="schedule-row__day">Miércoles</span><span class="schedule-row__name">Kickboxing · Niños</span><span class="schedule-row__meta">Sala principal · 45 min</span><span class="schedule-row__time">17:00</span>
+          </div>
+          <div class="schedule-row" data-filter-item="ninos" data-reveal>
+            <span class="schedule-row__day">Sábado</span><span class="schedule-row__name">Sanda · Niños</span><span class="schedule-row__meta">Sala de combate · 60 min</span><span class="schedule-row__time">10:00</span>
+          </div>
+          <div class="schedule-row" data-filter-item="adultos" data-reveal>
+            <span class="schedule-row__day">Lunes</span><span class="schedule-row__name">Box · Adultos</span><span class="schedule-row__meta">Sala de boxeo · 60 min</span><span class="schedule-row__time">19:30</span>
+          </div>
+          <div class="schedule-row" data-filter-item="adultos" data-reveal>
+            <span class="schedule-row__day">Martes</span><span class="schedule-row__name">Kickboxing · Adultos</span><span class="schedule-row__meta">Sala principal · 60 min</span><span class="schedule-row__time">18:30</span>
+          </div>
+          <div class="schedule-row" data-filter-item="adultos" data-reveal>
+            <span class="schedule-row__day">Jueves</span><span class="schedule-row__name">Wushu · Adultos</span><span class="schedule-row__meta">Sala principal · 60 min</span><span class="schedule-row__time">19:00</span>
+          </div>
+          <div class="schedule-row" data-filter-item="avanzado" data-reveal>
+            <span class="schedule-row__day">Martes</span><span class="schedule-row__name">Sanda · Avanzado</span><span class="schedule-row__meta">Sala de combate · 90 min</span><span class="schedule-row__time">20:30</span>
+          </div>
+          <div class="schedule-row" data-filter-item="avanzado" data-reveal>
+            <span class="schedule-row__day">Jueves</span><span class="schedule-row__name">MMA · Avanzado</span><span class="schedule-row__meta">Sala de combate · 90 min</span><span class="schedule-row__time">20:00</span>
+          </div>
+          <div class="schedule-row" data-filter-item="avanzado" data-reveal>
+            <span class="schedule-row__day">Viernes</span><span class="schedule-row__name">Sparring controlado</span><span class="schedule-row__meta">Sala de combate · 90 min</span><span class="schedule-row__time">19:00</span>
+          </div>
+        </div>
+
+        <p class="form-note" style="margin-top:2rem">¿No encuentras tu clase? Escríbenos y te ayudamos a elegir.</p>
+        <a class="btn" href="contacto.html" style="margin-top:0.5rem">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section section--ink-2">
+      <div class="container grid grid--3" data-stagger>
+        <div data-reveal><span class="card__index">01</span><h3 class="card__title">Primera clase</h3><p class="card__text">Ven con ropa cómoda y te mostramos cómo funciona el dojo y qué disciplina encaja contigo.</p></div>
+        <div data-reveal><span class="card__index">02</span><h3 class="card__title">Grupos pequeños</h3><p class="card__text">Atención personalizada para que nadie se quede atrás ni se pierda entre tanta gente.</p></div>
+        <div data-reveal><span class="card__index">03</span><h3 class="card__title">Horario flexible</h3><p class="card__text">Mañanas, tardes y fines de semana para que entrenar encaje con tu rutina.</p></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <div data-reveal><p class="eyebrow" style="color:rgba(255,255,255,.8)">Empieza hoy</p><h2 class="display display--lg">El tatami te espera.</h2></div>
+        <a class="btn btn--light" href="contacto.html" data-reveal>Reservar clase <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="index.html"><img class="brand__mark brand__mark--3d" src="assets/img/kame-mark-white.svg" alt=""><span class="brand__text"><span class="brand__name">Kamehouse</span><span class="brand__sub">Artes Marciales</span></span></a><p class="card__text" style="margin-top:1.25rem">Disciplina, respeto y resistencia. Un lugar para crecer, dentro y fuera del tatami.</p></div>
+      <div><p class="footer-title">Explorar</p><ul class="footer-list"><li><a href="disciplinas.html">Disciplinas</a></li><li><a href="horarios.html">Horarios</a></li><li><a href="equipo.html">Equipo</a></li><li><a href="galeria.html">Galería</a></li></ul></div>
+      <div><p class="footer-title">Contacto</p><ul class="footer-list"><li><a href="tel:+593979378075">+593 97 937 8075</a></li><li><a href="tel:+593984393678">+593 98 439 3678</a></li><li><a href="mailto:hola@kamehouse.example">hola@kamehouse.example</a></li><li><a href="https://maps.app.goo.gl/FYrnHcYT5rGhs5Cv9" target="_blank" rel="noopener">Otavalo, Ecuador ↗</a></li></ul></div>
+      <div><p class="footer-title">Síguenos</p><ul class="footer-list"><li><a href="https://www.instagram.com/club_kame_house?jplx=MWlhYjFtcDIycWY3Zg==" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.facebook.com/people/Club-Kame-House-Fight/61575403539222/?locale=es_LA" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://www.tiktok.com/@kamehouse831" target="_blank" rel="noopener">TikTok ↗</a></li><li><a href="https://wa.me/593979378075" target="_blank" rel="noopener">WhatsApp ↗</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year>2026</span> Kamehouse · Academia de artes marciales</span><span>Hecho con disciplina.</span></div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
