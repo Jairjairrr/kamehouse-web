@@ -295,7 +295,7 @@
       }
 
       const data = new FormData(contactForm);
-      const email = contactForm.dataset.email || "hola@kamehouse.example";
+      const email = contactForm.dataset.email || "1erkamehouse@gmail.com";
       const subject = `Clase de prueba — ${data.get("nombre") || "Nuevo estudiante"}`;
       const body = [
         `Nombre: ${data.get("nombre") || ""}`,
