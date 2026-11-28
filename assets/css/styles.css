@@ -841,10 +841,19 @@ select {
   }
 }
 
+.hero__credentials {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.hero__credentials .fekb-badge {
+  margin-top: 0;
+}
+
 .hero__caption {
-  position: absolute;
-  left: -14px;
-  bottom: 14%;
+  position: relative;
   z-index: 3;
   padding: 0.9rem 1.15rem;
   background: var(--paper);
@@ -886,10 +895,9 @@ select {
     gap: 1rem;
   }
 
-  .hero__caption {
-    position: static;
-    order: -1;
-    align-self: flex-start;
+  .hero__credentials {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hero__emblem {
@@ -1802,9 +1810,13 @@ select {
     letter-spacing: 0.1em;
   }
 
+  .hero__credentials {
+    margin-top: 1.25rem;
+  }
+
   .fekb-badge {
     width: 100%;
-    margin-top: 1.25rem;
+    margin-top: 0;
     transform: none;
   }
 
