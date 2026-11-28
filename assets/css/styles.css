@@ -1168,7 +1168,7 @@ select {
 
 .schedule-row {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1.4fr) minmax(0, 1fr) 90px;
+  grid-template-columns: 100px minmax(0, 1.4fr) minmax(0, 1fr) 130px;
   gap: 1.25rem;
   align-items: center;
   padding-block: 1.35rem;
@@ -1197,7 +1197,7 @@ select {
 
 .schedule-row__time {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   text-align: right;
   white-space: nowrap;
 }
@@ -1904,7 +1904,7 @@ select {
   }
 
   .schedule-row__time {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
 
   .filters {

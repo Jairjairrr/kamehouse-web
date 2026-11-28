@@ -7,12 +7,12 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e0f12">
   <meta name="color-scheme" content="dark">
   <title>Horarios · Kamehouse</title>
-  <meta name="description" content="Horarios de Kamehouse: Kickboxing, Sanda, Wushu, Box y MMA para niños, adultos y niveles avanzados.">
+  <meta name="description" content="Horarios de Kamehouse en Otavalo: clases infantiles, femeninas, intensivas y generales de mañana y tarde.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=7dbd00f">
+  <link rel="stylesheet" href="assets/css/styles.css?v=horarios">
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body data-page="horarios">
@@ -54,9 +54,9 @@
     <section class="page-hero" data-index="02">
       <div class="container">
         <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><span>Horarios</span></div>
-        <p class="eyebrow">Semana tipo</p>
+        <p class="eyebrow">Horarios de atención</p>
         <h1 class="display display--lg">Elige tu <span class="accent">momento.</span></h1>
-        <p class="lead">Clases para niños, adultos y niveles avanzados. Los horarios son placeholders: rellénalos con los reales de la academia.</p>
+        <p class="lead">Clases infantiles, femeninas, intensivas y generales de mañana y tarde en Otavalo. Revisa el horario y reserva tu lugar.</p>
       </div>
     </section>
 
@@ -65,42 +65,41 @@
         <div class="filters" data-filters role="tablist" aria-label="Filtrar clases">
           <span class="filters__indicator" aria-hidden="true"></span>
           <button class="filter-btn" type="button" role="tab" data-filter="all" aria-selected="true">Todas</button>
-          <button class="filter-btn" type="button" role="tab" data-filter="ninos" aria-selected="false">Niños</button>
-          <button class="filter-btn" type="button" role="tab" data-filter="adultos" aria-selected="false">Adultos</button>
-          <button class="filter-btn" type="button" role="tab" data-filter="avanzado" aria-selected="false">Avanzado</button>
+          <button class="filter-btn" type="button" role="tab" data-filter="infantil" aria-selected="false">Infantil</button>
+          <button class="filter-btn" type="button" role="tab" data-filter="intensivo" aria-selected="false">Intensivo</button>
+          <button class="filter-btn" type="button" role="tab" data-filter="femenino" aria-selected="false">Femenino</button>
+          <button class="filter-btn" type="button" role="tab" data-filter="general" aria-selected="false">General</button>
         </div>
 
         <div class="schedule-list" data-stagger>
-          <div class="schedule-row" data-filter-item="ninos" data-reveal>
-            <span class="schedule-row__day">Lunes</span><span class="schedule-row__name">Wushu · Iniciación</span><span class="schedule-row__meta">Sala principal · 45 min</span><span class="schedule-row__time">17:00</span>
+          <div class="schedule-row" data-filter-item="infantil" data-reveal>
+            <span class="schedule-row__day">Lun · Mié · Vie</span><span class="schedule-row__name">Infantil</span><span class="schedule-row__meta">Clase infantil</span><span class="schedule-row__time">14:30 - 16:00</span>
           </div>
-          <div class="schedule-row" data-filter-item="ninos" data-reveal>
-            <span class="schedule-row__day">Miércoles</span><span class="schedule-row__name">Kickboxing · Niños</span><span class="schedule-row__meta">Sala principal · 45 min</span><span class="schedule-row__time">17:00</span>
+          <div class="schedule-row" data-filter-item="intensivo" data-reveal>
+            <span class="schedule-row__day">Sáb · Dom</span><span class="schedule-row__name">Intensivo</span><span class="schedule-row__meta">Mañana</span><span class="schedule-row__time">08:00 - 10:00</span>
           </div>
-          <div class="schedule-row" data-filter-item="ninos" data-reveal>
-            <span class="schedule-row__day">Sábado</span><span class="schedule-row__name">Sanda · Niños</span><span class="schedule-row__meta">Sala de combate · 60 min</span><span class="schedule-row__time">10:00</span>
+          <div class="schedule-row" data-filter-item="intensivo" data-reveal>
+            <span class="schedule-row__day">Sáb · Dom</span><span class="schedule-row__name">Intensivo</span><span class="schedule-row__meta">Tarde</span><span class="schedule-row__time">16:30 - 18:30</span>
           </div>
-          <div class="schedule-row" data-filter-item="adultos" data-reveal>
-            <span class="schedule-row__day">Lunes</span><span class="schedule-row__name">Box · Adultos</span><span class="schedule-row__meta">Sala de boxeo · 60 min</span><span class="schedule-row__time">19:30</span>
+          <div class="schedule-row" data-filter-item="femenino" data-reveal>
+            <span class="schedule-row__day">Mar · Jue · Sáb</span><span class="schedule-row__name">Femenino</span><span class="schedule-row__meta">Clase femenina</span><span class="schedule-row__time">15:00 - 16:30</span>
           </div>
-          <div class="schedule-row" data-filter-item="adultos" data-reveal>
-            <span class="schedule-row__day">Martes</span><span class="schedule-row__name">Kickboxing · Adultos</span><span class="schedule-row__meta">Sala principal · 60 min</span><span class="schedule-row__time">18:30</span>
+          <div class="schedule-row" data-filter-item="general" data-reveal>
+            <span class="schedule-row__day">Lun · Mié · Vie</span><span class="schedule-row__name">General · Mañana</span><span class="schedule-row__meta">Clase general</span><span class="schedule-row__time">09:00 - 10:30</span>
           </div>
-          <div class="schedule-row" data-filter-item="adultos" data-reveal>
-            <span class="schedule-row__day">Jueves</span><span class="schedule-row__name">Wushu · Adultos</span><span class="schedule-row__meta">Sala principal · 60 min</span><span class="schedule-row__time">19:00</span>
+          <div class="schedule-row" data-filter-item="general" data-reveal>
+            <span class="schedule-row__day">Mar · Jue · Vie</span><span class="schedule-row__name">General · Mañana</span><span class="schedule-row__meta">Clase general</span><span class="schedule-row__time">10:30 - 12:00</span>
           </div>
-          <div class="schedule-row" data-filter-item="avanzado" data-reveal>
-            <span class="schedule-row__day">Martes</span><span class="schedule-row__name">Sanda · Avanzado</span><span class="schedule-row__meta">Sala de combate · 90 min</span><span class="schedule-row__time">20:30</span>
+          <div class="schedule-row" data-filter-item="general" data-reveal>
+            <span class="schedule-row__day">Lun · Mié · Vie</span><span class="schedule-row__name">General · Tarde</span><span class="schedule-row__meta">Clase general</span><span class="schedule-row__time">16:00 - 17:30</span>
           </div>
-          <div class="schedule-row" data-filter-item="avanzado" data-reveal>
-            <span class="schedule-row__day">Jueves</span><span class="schedule-row__name">MMA · Avanzado</span><span class="schedule-row__meta">Sala de combate · 90 min</span><span class="schedule-row__time">20:00</span>
-          </div>
-          <div class="schedule-row" data-filter-item="avanzado" data-reveal>
-            <span class="schedule-row__day">Viernes</span><span class="schedule-row__name">Sparring controlado</span><span class="schedule-row__meta">Sala de combate · 90 min</span><span class="schedule-row__time">19:00</span>
+          <div class="schedule-row" data-filter-item="general" data-reveal>
+            <span class="schedule-row__day">Lun · Mié · Vie</span><span class="schedule-row__name">General · Tarde</span><span class="schedule-row__meta">Clase general</span><span class="schedule-row__time">17:30 - 19:00</span>
           </div>
         </div>
 
-        <p class="form-note" style="margin-top:2rem">¿No encuentras tu clase? Escríbenos y te ayudamos a elegir.</p>
+        <p class="form-note" style="margin-top:2rem"><strong>Dirección:</strong> Av. Luis E. Cisneros, entre Dr. Heras y Av. 31 de octubre, Otavalo.</p>
+        <p class="form-note" style="margin-top:0.5rem">¿No encuentras tu clase? Escríbenos y te ayudamos a elegir.</p>
         <a class="btn" href="contacto.html" style="margin-top:0.5rem">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </section>
