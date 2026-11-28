@@ -876,19 +876,31 @@ select {
   }
 
   .hero__visual {
-    min-height: 380px;
+    min-height: 0;
     max-width: 480px;
     width: 100%;
     margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .hero__caption {
+    position: static;
+    order: -1;
+    align-self: flex-start;
+  }
+
+  .hero__emblem {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 0;
   }
 
   .hero__emblem-stage {
     width: clamp(170px, 46vw, 260px);
-  }
-
-  .hero__caption {
-    left: 0;
-    bottom: 0;
   }
 }
 
@@ -1744,7 +1756,7 @@ select {
   }
 
   .hero__grid {
-    gap: 1.75rem;
+    gap: 1.25rem;
   }
 
   .eyebrow {
@@ -1805,7 +1817,6 @@ select {
   }
 
   .hero__visual {
-    min-height: 300px;
     max-width: 360px;
   }
 
