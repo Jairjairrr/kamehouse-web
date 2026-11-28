@@ -209,14 +209,30 @@
   if (lightbox) {
     const lbImage = lightbox.querySelector("[data-lb-image]");
     const lbCaption = lightbox.querySelector("[data-lb-caption]");
+    const lbHint = lightbox.querySelector("[data-lb-hint]");
     const closeButton = lightbox.querySelector("[data-lb-close]");
     let lastTrigger = null;
+
+    const touchQuery = window.matchMedia("(hover: none) and (pointer: coarse)");
+    const updateHint = () => {
+      if (!lbHint) return;
+      lbHint.textContent = touchQuery.matches
+        ? "Toca fuera de la foto para cerrar"
+        : "Pulsa Esc para cerrar";
+    };
+    updateHint();
+    if (touchQuery.addEventListener) {
+      touchQuery.addEventListener("change", updateHint);
+    } else {
+      touchQuery.addListener(updateHint);
+    }
 
     const openLightbox = (trigger) => {
       lastTrigger = trigger;
       lbImage.src = trigger.dataset.full || trigger.querySelector("img")?.src || "";
       lbImage.alt = trigger.dataset.caption || "";
       lbCaption.textContent = trigger.dataset.caption || "";
+      updateHint();
       lightbox.dataset.instant = "false";
       lightbox.dataset.open = "true";
       document.body.classList.add("menu-open");
