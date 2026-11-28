@@ -114,7 +114,7 @@
 
   const emblemStack = hero?.querySelector("[data-emblem-tilt]");
 
-  if (hero && layers.length && finePointer.matches && !reducedMotion.matches) {
+  if (hero && layers.length && !reducedMotion.matches) {
     let targetX = 0;
     let targetY = 0;
     let currentX = 0;
@@ -147,15 +147,36 @@
       if (frame === null) frame = requestAnimationFrame(tick);
     };
 
-    hero.addEventListener("pointermove", (event) => {
+    const aimFromClient = (clientX, clientY) => {
       const rect = hero.getBoundingClientRect();
-      aim(
-        (event.clientX - rect.left) / rect.width - 0.5,
-        (event.clientY - rect.top) / rect.height - 0.5
-      );
-    });
+      const x = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const y = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+      aim(x - 0.5, y - 0.5);
+    };
 
-    hero.addEventListener("pointerleave", () => aim(0, 0));
+    if (finePointer.matches) {
+      hero.addEventListener("pointermove", (event) =>
+        aimFromClient(event.clientX, event.clientY)
+      );
+      hero.addEventListener("pointerleave", () => aim(0, 0));
+    } else {
+      const heroInView = () => {
+        const rect = hero.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < window.innerHeight;
+      };
+      const touchAim = (event) => {
+        const touch = event.touches[0];
+        if (!touch || !heroInView()) return;
+        aimFromClient(touch.clientX, touch.clientY);
+      };
+      const resetAim = () => aim(0, 0);
+
+      window.addEventListener("touchstart", touchAim, { passive: true });
+      window.addEventListener("touchmove", touchAim, { passive: true });
+      window.addEventListener("touchend", resetAim, { passive: true });
+      window.addEventListener("touchcancel", resetAim, { passive: true });
+    }
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && frame !== null) {
         cancelAnimationFrame(frame);
