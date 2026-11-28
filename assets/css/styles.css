@@ -30,7 +30,7 @@
   --line-dark: rgba(22, 24, 29, 0.14);
   --container: 1200px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --header-h: 74px;
+  --header-h: calc(74px + env(safe-area-inset-top, 0px));
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -72,6 +72,7 @@
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+  overscroll-behavior-x: none;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1rem);
 }
@@ -329,6 +330,7 @@ select {
   inset: 0 0 auto;
   z-index: 100;
   height: var(--header-h);
+  padding-top: env(safe-area-inset-top, 0px);
   display: flex;
   align-items: center;
   border-bottom: 1px solid transparent;
@@ -346,6 +348,7 @@ select {
 
 .site-header__inner {
   width: min(100% - (var(--gutter) * 2), var(--container));
+  min-height: 74px;
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -496,6 +499,8 @@ select {
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(2rem, 8vh, 4rem) var(--gutter) calc(2rem + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-12px);
@@ -970,8 +975,10 @@ select {
   margin-bottom: 1.5rem;
 }
 
-.breadcrumb a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb a:hover {
+    color: var(--text);
+  }
 }
 
 /* ---------- tarjetas / rejillas ---------- */
@@ -1657,8 +1664,10 @@ select {
   color: var(--text-muted);
 }
 
-.footer-list a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .footer-list a:hover {
+    color: var(--text);
+  }
 }
 
 .footer-bottom {
@@ -1689,6 +1698,278 @@ select {
 
 [data-stagger] > [data-reveal] {
   transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* ---------- ajustes dedicados a móvil ---------- */
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  .brand__mark--3d {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand__name {
+    font-size: 1.2rem;
+  }
+
+  .brand__sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.22em;
+  }
+
+  .nav-toggle {
+    flex: none;
+  }
+
+  .mobile-menu__link {
+    font-size: clamp(2.3rem, 11vw, 3.4rem);
+  }
+
+  .mobile-menu__foot {
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-h) + 2.25rem);
+    padding-bottom: 2.5rem;
+    align-items: flex-start;
+  }
+
+  .hero__grid {
+    gap: 1.75rem;
+  }
+
+  .eyebrow {
+    font-size: 0.68rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.7rem, 11vw, 3.5rem);
+  }
+
+  .hero__lead {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-top: 1.1rem;
+  }
+
+  .hero__actions {
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
+    min-height: 48px;
+    padding-inline: 1rem;
+  }
+
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    padding-top: 1.1rem;
+  }
+
+  .stat__value {
+    font-size: 1.65rem;
+  }
+
+  .stat__label {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .fekb-badge {
+    width: 100%;
+    margin-top: 1.25rem;
+    transform: none;
+  }
+
+  .fekb-badge__logo {
+    width: 44px;
+  }
+
+  .fekb-badge__text strong {
+    font-size: 1rem;
+  }
+
+  .hero__visual {
+    min-height: 300px;
+    max-width: 360px;
+  }
+
+  .hero__emblem-stage {
+    width: clamp(150px, 44vw, 200px);
+  }
+
+  .hero__caption {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .hero__caption strong {
+    font-size: 1rem;
+  }
+
+  .hero__caption small {
+    font-size: 0.6rem;
+  }
+
+  .marquee {
+    padding-block: 0.85rem;
+  }
+
+  .marquee__group {
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .marquee__item {
+    font-size: 1.05rem;
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+
+  .page-hero {
+    padding-top: calc(var(--header-h) + 3.5rem);
+    padding-bottom: 3.5rem;
+  }
+
+  .display--lg {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .display--md {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  .lead {
+    font-size: 0.95rem;
+  }
+
+  .section-head {
+    margin-bottom: 2rem;
+  }
+
+  .card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .card__body {
+    padding: 1.25rem;
+  }
+
+  .card__title {
+    font-size: 1.75rem;
+  }
+
+  .instructor__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .schedule-row {
+    gap: 0.4rem 0.75rem;
+    padding-block: 1.1rem;
+  }
+
+  .schedule-row__name {
+    font-size: 0.98rem;
+  }
+
+  .schedule-row__meta {
+    font-size: 0.82rem;
+  }
+
+  .schedule-row__time {
+    font-size: 1.25rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: nowrap;
+    width: calc(100% + var(--gutter));
+    margin-right: calc(var(--gutter) * -1);
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex: 0 0 auto;
+    padding-inline: 0.85rem;
+    font-size: 0.72rem;
+  }
+
+  .filter-btn:active,
+  .nav-toggle:active {
+    transform: scale(0.96);
+  }
+
+  .text-link:active,
+  .breadcrumb a:active,
+  .footer-list a:active {
+    opacity: 0.65;
+  }
+
+  .gallery-item__label {
+    padding: 1.75rem 0.9rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .lightbox__figure img {
+    max-height: 78svh;
+  }
+
+  .lightbox__caption {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .map,
+  .map iframe {
+    min-height: 280px;
+  }
+
+  .cta-band__inner {
+    align-items: stretch;
+  }
+
+  .cta-band__inner .btn {
+    width: 100%;
+  }
+
+  .cta-band::after {
+    bottom: -2rem;
+    font-size: 7rem;
+  }
+
+  .footer-grid {
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
 }
 
 /* ---------- accesibilidad / movimiento reducido ---------- */
