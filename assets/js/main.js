@@ -6,6 +6,21 @@
 (() => {
   "use strict";
 
+  /* ---------- link canónico ---------- */
+
+  const canonicalHost = "kamehouse-oficial.pages.dev";
+  const legacyHosts = [
+    "jairjairrr.github.io",
+    "kamehouse-otavalo.pages.dev",
+    "kamehouse-73m.pages.dev"
+  ];
+
+  if (legacyHosts.includes(location.hostname.toLowerCase())) {
+    const path = location.pathname.replace(/^\/kamehouse-web(?=\/|$)/, "");
+    location.replace(`https://${canonicalHost}${path}${location.search}${location.hash}`);
+    return;
+  }
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
