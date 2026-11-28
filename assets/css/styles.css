@@ -1066,12 +1066,6 @@ select {
   color: var(--text-muted);
 }
 
-.tag--rank {
-  border-color: var(--red);
-  color: var(--red);
-  font-weight: 700;
-}
-
 .section--paper .tag {
   border-color: var(--line-dark);
   color: var(--text-dark-muted);
