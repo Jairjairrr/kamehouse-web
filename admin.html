@@ -299,9 +299,9 @@
 
     async function cargarAdmins() {
       const cont = $('lista-admins');
-      cont.replaceChildren();
 
       const { data, error } = await db.rpc('listar_admins');
+      cont.replaceChildren();
 
       if (error) {
         adminIds = [];
@@ -339,12 +339,12 @@
 
     async function cargarAlumnos() {
       const cont = $('lista-alumnos');
-      cont.replaceChildren();
 
       const { data, error } = await db
         .from('alumnos')
         .select('id, user_id, nombre, cedula, disciplina, nivel, fecha_ingreso, certificados(id, titulo, fecha, archivo_path, estado, motivo_rechazo)')
         .order('nombre');
+      cont.replaceChildren();
 
       if (error) {
         cont.append(el('p', { className: 'vacio' }, 'No pudimos cargar el listado. Revisa que el SQL esté aplicado.'));
