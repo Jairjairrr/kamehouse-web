@@ -89,6 +89,12 @@ alter table public.admins       enable row level security;
 alter table public.alumnos      enable row level security;
 alter table public.certificados enable row level security;
 
+-- Permisos de tabla. RLS decide qué filas puede ver cada usuario;
+-- estos GRANT solo permiten que el rol autenticado llegue a consultarlas.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.alumnos to authenticated;
+grant select, insert, update, delete on public.certificados to authenticated;
+
 -- admins: sin políticas = nadie la lee desde la web (solo la función is_admin)
 
 -- alumnos
