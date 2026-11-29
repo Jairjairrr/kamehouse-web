@@ -120,7 +120,7 @@
       </form>
 
       <p class="portal__lead portal__inline">
-        <strong>¿No tienes cuenta?</strong> <a href="#registro" id="link-registro">Crea la tuya aquí</a>.
+        <a href="#registro" id="link-registro"><strong>¿No tienes cuenta? Crea la tuya aquí</strong></a>
       </p>
       <p class="portal__lead" style="margin-top:.5rem;margin-bottom:0;font-size:.9rem">
         ¿Eres del club? <a href="admin.html">Panel del club</a>
@@ -166,7 +166,7 @@
         <button class="btn" type="submit">Crear cuenta</button>
       </form>
       <p class="portal__lead portal__inline">
-        <strong>¿Ya tienes cuenta?</strong> <a href="#login" id="link-login">Inicia sesión</a>
+        <a href="#login" id="link-login"><strong>¿Ya tienes cuenta? Inicia sesión</strong></a>
       </p>
     </section>
 
@@ -261,9 +261,9 @@
     const vistaPanel = $('vista-panel');
 
     function mostrar(sesion) {
-      vistaLogin.hidden = !!sesion;
-      vistaRegistro.hidden = !!sesion;
       vistaPanel.hidden = !sesion;
+      vistaLogin.hidden = !!sesion;
+      vistaRegistro.hidden = true;
       if (sesion) cargarPanel();
     }
 
