@@ -187,7 +187,13 @@
         </section>
 
         <section class="panel">
-          <h2 class="display">Alumnos registrados</h2>
+          <h2 class="display">4 · Administradores</h2>
+          <p class="panel__hint">Cuentas con acceso a este panel. Se muestran aparte y no se mezclan con los alumnos.</p>
+          <div id="lista-admins"></div>
+        </section>
+
+        <section class="panel">
+          <h2 class="display">5 · Alumnos registrados</h2>
           <div id="lista-alumnos"></div>
         </section>
       </div>
@@ -252,6 +258,7 @@
     const msgPanel = $('msg-panel');
 
     let alumnosCache = [];
+    let adminIds = [];
 
     function fecha(texto) {
       if (!texto) return '';
@@ -286,7 +293,48 @@
 
       msgPanel.textContent = '';
       adminBox.hidden = false;
+      await cargarAdmins();
       await cargarAlumnos();
+    }
+
+    async function cargarAdmins() {
+      const cont = $('lista-admins');
+      cont.replaceChildren();
+
+      const { data, error } = await db.rpc('listar_admins');
+
+      if (error) {
+        adminIds = [];
+        cont.append(el('p', { className: 'vacio' }, 'No pudimos cargar los administradores. Aplica el SQL más reciente de supabase-setup.sql.'));
+        return;
+      }
+
+      adminIds = data.map((a) => a.user_id);
+
+      if (!data.length) {
+        cont.append(el('p', { className: 'vacio' }, 'Todavía no hay administradores.'));
+        return;
+      }
+
+      const tabla = el('table', { className: 'table' });
+      tabla.append(el('thead', {},
+        el('tr', {},
+          el('th', {}, 'Correo'),
+          el('th', {}, 'Desde'),
+          el('th', {}, 'Acceso'))));
+
+      const tbody = el('tbody');
+      data.forEach((a) => {
+        const desde = a.creado_en
+          ? new Date(a.creado_en).toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' })
+          : '—';
+        tbody.append(el('tr', {},
+          el('td', {}, a.email || '—'),
+          el('td', {}, desde),
+          el('td', {}, el('span', { className: 'badge badge--aprobado' }, 'Administrador'))));
+      });
+      tabla.append(tbody);
+      cont.append(tabla);
     }
 
     async function cargarAlumnos() {
@@ -295,7 +343,7 @@
 
       const { data, error } = await db
         .from('alumnos')
-        .select('id, nombre, cedula, disciplina, nivel, fecha_ingreso, certificados(id, titulo, fecha, archivo_path, estado, motivo_rechazo)')
+        .select('id, user_id, nombre, cedula, disciplina, nivel, fecha_ingreso, certificados(id, titulo, fecha, archivo_path, estado, motivo_rechazo)')
         .order('nombre');
 
       if (error) {
@@ -303,13 +351,14 @@
         return;
       }
 
-      alumnosCache = data;
-      renderPendientes(data);
+      const alumnos = data.filter((a) => !adminIds.includes(a.user_id));
+      alumnosCache = alumnos;
+      renderPendientes(alumnos);
       const sel = $('sel-alumno');
       sel.replaceChildren(el('option', { value: '' }, 'Selecciona un alumno…'));
-      data.forEach((a) => sel.append(el('option', { value: a.id }, a.nombre)));
+      alumnos.forEach((a) => sel.append(el('option', { value: a.id }, a.nombre)));
 
-      if (!data.length) {
+      if (!alumnos.length) {
         cont.append(el('p', { className: 'vacio' }, 'Todavía no hay alumnos registrados.'));
         return;
       }
@@ -324,7 +373,7 @@
 
       const etiquetas = { pendiente: 'Pendiente', aprobado: 'Aprobado', rechazado: 'Rechazado' };
       const tbody = el('tbody');
-      data.forEach((a) => {
+      alumnos.forEach((a) => {
         const certs = el('ul', { className: 'cert-list' });
         a.certificados.forEach((c) => certs.append(el('li', {},
           c.titulo + (c.fecha ? ' · ' + fecha(c.fecha) : ''),

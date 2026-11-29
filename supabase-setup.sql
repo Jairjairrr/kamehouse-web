@@ -56,6 +56,24 @@ $$;
 
 grant execute on function public.is_admin() to authenticated;
 
+-- Lista de administradores para el panel. Lee auth.users con permisos elevados
+-- y solo devuelve datos si quien consulta ya es administrador.
+create or replace function public.listar_admins()
+returns table (user_id uuid, email text, creado_en timestamptz)
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select a.user_id, u.email, u.created_at
+  from public.admins a
+  join auth.users u on u.id = a.user_id
+  where public.is_admin()
+  order by u.email;
+$$;
+
+grant execute on function public.listar_admins() to authenticated;
+
 -- Cuando un alumno se registra solo, su ficha se crea automáticamente
 -- con los datos que escribió en el formulario. No hay que pegar UIDs a mano.
 create or replace function public.handle_new_alumno()
