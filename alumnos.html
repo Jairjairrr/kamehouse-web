@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e0f12">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Alumnos · Kamehouse</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=credentials">
+  <style>
+    .portal { max-width: 640px; margin: 0 auto; padding: 8rem 1.25rem 4rem; }
+    .portal h1 { margin: 0 0 .5rem; }
+    .portal__lead { margin: 0 0 2rem; opacity: .8; }
+    .portal form { display: grid; gap: 1rem; }
+    .portal label { display: grid; gap: .4rem; font-weight: 600; }
+    .portal input, .portal select {
+      font: inherit; color: inherit; background: #17181d;
+      border: 1px solid #34363f; border-radius: 8px; padding: .85rem 1rem;
+    }
+    .portal input:focus-visible, .portal select:focus-visible { outline: 2px solid #e61a23; outline-offset: 2px; }
+    .portal__msg { min-height: 1.4em; margin: 0; }
+    .portal__msg[data-type="error"] { color: #ff8a90; }
+    .portal__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .ficha { border: 1px solid #34363f; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .ficha h2 { margin: 0 0 .25rem; }
+    .ficha__datos { margin: 0 0 1rem; opacity: .8; }
+    .certs { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+    .certs li { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      border-top: 1px solid #2a2c34; padding-top: .6rem; }
+    .certs small { display: block; opacity: .7; }
+    .certs li { flex-wrap: wrap; }
+    .certs__acciones { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .badge { display: inline-block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .2rem .55rem; border-radius: 999px; border: 1px solid #34363f; margin-left: .5rem; }
+    .badge--pendiente { color: #ffd479; border-color: #6b5423; }
+    .badge--aprobado { color: #7ee0a7; border-color: #275c3c; }
+    .badge--rechazado { color: #ff8a90; border-color: #6b2a2e; }
+    .portal__upload { border: 1px solid #34363f; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
+    .portal__upload h2 { margin: 0 0 1rem; }
+    .portal__upload form { gap: .85rem; }
+    .vacio { opacity: .7; margin: 0; }
+    .form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .portal__check { display: flex; align-items: flex-start; gap: .6rem; font-weight: 400; font-size: .9rem; }
+    .portal__check input { margin-top: .2rem; width: auto; }
+    .portal__inline { margin: 1rem 0 0 !important; font-size: .95rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-page="alumnos">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__mark brand__mark--3d" src="assets/img/kame-mark-white.svg" alt="">
+        <span class="brand__text">
+          <span class="brand__name">Kamehouse</span>
+          <span class="brand__sub">Artes Marciales</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav__link" data-nav="home" href="index.html">Inicio</a>
+        <a class="nav__link" data-nav="disciplinas" href="disciplinas.html">Disciplinas</a>
+        <a class="nav__link" data-nav="horarios" href="horarios.html">Horarios</a>
+        <a class="nav__link" data-nav="equipo" href="equipo.html">Equipo</a>
+        <a class="nav__link" data-nav="galeria" href="galeria.html">Galería</a>
+        <a class="nav__link" data-nav="contacto" href="contacto.html">Contacto</a>
+        <a class="nav__link" data-nav="alumnos" href="alumnos.html">Alumnos</a>
+      </nav>
+
+      <a class="btn header-cta" href="contacto.html">
+        Clase de prueba
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="menu-movil" data-mobile-menu data-open="false">
+    <nav class="mobile-menu__nav" aria-label="Navegación móvil">
+      <a class="mobile-menu__link" data-nav="home" href="index.html">Inicio</a>
+      <a class="mobile-menu__link" data-nav="disciplinas" href="disciplinas.html">Disciplinas</a>
+      <a class="mobile-menu__link" data-nav="horarios" href="horarios.html">Horarios</a>
+      <a class="mobile-menu__link" data-nav="equipo" href="equipo.html">Equipo</a>
+      <a class="mobile-menu__link" data-nav="galeria" href="galeria.html">Galería</a>
+      <a class="mobile-menu__link" data-nav="contacto" href="contacto.html">Contacto</a>
+      <a class="mobile-menu__link" data-nav="alumnos" href="alumnos.html">Alumnos</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="tel:+593979378075">+593 97 937 8075</a>
+      <a href="tel:+593984393678">+593 98 439 3678</a>
+      <span>1erkamehouse@gmail.com · <a href="https://maps.app.goo.gl/FYrnHcYT5rGhs5Cv9" target="_blank" rel="noopener">Otavalo, Ecuador ↗</a></span>
+    </div>
+  </div>
+
+  <main id="contenido" class="portal">
+
+    <!-- Vista 1: iniciar sesión -->
+    <section id="vista-login" hidden>
+      <h1 class="display display--lg">Zona de alumnos</h1>
+      <p class="portal__lead">Entra con el correo y la contraseña que te dio el club para ver tu ficha y tus certificados.</p>
+      <form id="form-login" novalidate>
+        <label>Correo
+          <input type="email" name="email" autocomplete="username" required>
+        </label>
+        <label>Contraseña
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <p class="portal__msg" id="msg-login" role="alert"></p>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+
+      <p class="portal__lead portal__inline">
+        <strong>¿No tienes cuenta?</strong> <a href="#registro" id="link-registro">Crea la tuya aquí</a>.
+      </p>
+      <p class="portal__lead" style="margin-top:.5rem;margin-bottom:0;font-size:.9rem">
+        ¿Eres del club? <a href="admin.html">Panel del club</a>
+      </p>
+    </section>
+
+    <!-- Vista 1b: crear cuenta -->
+    <section id="vista-registro" hidden>
+      <h1 class="display display--lg">Crear cuenta</h1>
+      <p class="portal__lead">Regístrate con tu correo y contraseña. Tu ficha se crea automáticamente.</p>
+      <form id="form-registro" novalidate>
+        <label>Nombre completo del alumno
+          <input type="text" name="nombre" autocomplete="name" required>
+        </label>
+        <label>Correo
+          <input type="email" name="email" autocomplete="username" required>
+        </label>
+        <label>Contraseña
+          <input type="password" name="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <label>Repite la contraseña
+          <input type="password" name="password2" autocomplete="new-password" minlength="6" required>
+        </label>
+        <div class="form-grid">
+          <label>Cédula (opcional)
+            <input type="text" name="cedula">
+          </label>
+          <label>Disciplina (opcional)
+            <input type="text" name="disciplina" placeholder="Kickboxing, Sanda, Wushu…">
+          </label>
+          <label>Nivel (opcional)
+            <input type="text" name="nivel">
+          </label>
+          <label>Fecha de ingreso (opcional)
+            <input type="date" name="fecha_ingreso">
+          </label>
+        </div>
+        <label class="portal__check">
+          <input type="checkbox" id="chk-autoriza" required>
+          <span>Confirmo que esta cuenta la usa el alumno o su representante legal. Si es menor, el correo debe ser del representante.</span>
+        </label>
+        <p class="portal__msg" id="msg-registro" role="alert"></p>
+        <button class="btn" type="submit">Crear cuenta</button>
+      </form>
+      <p class="portal__lead portal__inline">
+        <strong>¿Ya tienes cuenta?</strong> <a href="#login" id="link-login">Inicia sesión</a>
+      </p>
+    </section>
+
+    <!-- Vista 2: ficha y certificados -->
+    <section id="vista-panel" hidden>
+      <div class="portal__top">
+        <h1 class="display display--lg">Mi ficha</h1>
+        <button class="btn btn--outline" id="btn-salir" type="button">Cerrar sesión</button>
+      </div>
+      <p class="portal__msg" id="msg-panel" role="status"></p>
+
+      <section class="portal__upload">
+        <h2 class="display">Subir certificado</h2>
+        <p class="portal__lead" style="font-size:.9rem">Sube el PDF. Quedará pendiente hasta que el club lo revise y lo apruebe.</p>
+        <form id="form-subir" novalidate>
+          <label>Alumno
+            <select name="alumno_id" id="sel-alumno" required></select>
+          </label>
+          <label>Título del certificado
+            <input type="text" name="titulo" placeholder="Diploma de Kickboxing" required>
+          </label>
+          <label>Fecha (opcional)
+            <input type="date" name="fecha">
+          </label>
+          <label>Archivo PDF
+            <input type="file" name="archivo" accept="application/pdf,.pdf" required>
+          </label>
+          <p class="portal__msg" id="msg-subir" role="alert"></p>
+          <div><button class="btn" type="submit">Enviar para revisión</button></div>
+        </form>
+      </section>
+
+      <div id="lista-alumnos"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img class="brand__mark brand__mark--3d" src="assets/img/kame-mark-white.svg" alt="">
+          <span class="brand__text"><span class="brand__name">Kamehouse</span><span class="brand__sub">Artes Marciales</span></span>
+        </a>
+        <p class="card__text" style="margin-top:1.25rem">Disciplina, respeto y resistencia. Un lugar para crecer, dentro y fuera del tatami.</p>
+      </div>
+      <div>
+        <p class="footer-title">Explorar</p>
+        <ul class="footer-list">
+          <li><a href="disciplinas.html">Disciplinas</a></li>
+          <li><a href="horarios.html">Horarios</a></li>
+          <li><a href="equipo.html">Equipo</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="alumnos.html">Alumnos</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Contacto</p>
+        <ul class="footer-list">
+          <li><a href="tel:+593979378075">+593 97 937 8075</a></li>
+          <li><a href="tel:+593984393678">+593 98 439 3678</a></li>
+          <li><a href="mailto:1erkamehouse@gmail.com">1erkamehouse@gmail.com</a></li>
+          <li><a href="https://maps.app.goo.gl/FYrnHcYT5rGhs5Cv9" target="_blank" rel="noopener">Otavalo, Ecuador ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Síguenos</p>
+        <ul class="footer-list">
+          <li><a href="https://www.instagram.com/club_kame_house?jplx=MWlhYjFtcDIycWY3Zg==" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="https://www.facebook.com/people/Club-Kame-House-Fight/61575403539222/?locale=es_LA" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://www.tiktok.com/@kamehouse831" target="_blank" rel="noopener">TikTok ↗</a></li>
+          <li><a href="https://wa.me/593979378075" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Kamehouse · Academia de artes marciales</span>
+      <span>Hecho con disciplina.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = window.SUPABASE_URL;
+    const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY;
+
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const $ = (id) => document.getElementById(id);
+    const vistaLogin = $('vista-login');
+    const vistaRegistro = $('vista-registro');
+    const vistaPanel = $('vista-panel');
+
+    function mostrar(sesion) {
+      vistaLogin.hidden = !!sesion;
+      vistaRegistro.hidden = !!sesion;
+      vistaPanel.hidden = !sesion;
+      if (sesion) cargarPanel();
+    }
+
+    $('link-registro').addEventListener('click', (e) => {
+      e.preventDefault();
+      vistaLogin.hidden = true;
+      vistaRegistro.hidden = false;
+      vistaRegistro.querySelector('input')?.focus();
+    });
+
+    $('link-login').addEventListener('click', (e) => {
+      e.preventDefault();
+      vistaRegistro.hidden = true;
+      vistaLogin.hidden = false;
+      vistaLogin.querySelector('input')?.focus();
+    });
+
+    function el(tag, props = {}, ...hijos) {
+      const nodo = document.createElement(tag);
+      Object.assign(nodo, props);
+      hijos.forEach((h) => nodo.append(h));
+      return nodo;
+    }
+
+    function fecha(texto) {
+      if (!texto) return '';
+      return new Date(texto + 'T00:00:00').toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    async function cargarPanel() {
+      const msg = $('msg-panel');
+      const cont = $('lista-alumnos');
+      msg.textContent = 'Cargando…';
+      msg.dataset.type = '';
+      cont.replaceChildren();
+
+      const { data, error } = await db
+        .from('alumnos')
+        .select('id, nombre, disciplina, nivel, fecha_ingreso, certificados(id, titulo, fecha, archivo_path, estado, motivo_rechazo)')
+        .order('nombre');
+
+      if (error) {
+        msg.textContent = 'No pudimos cargar tus datos. Intenta de nuevo en unos minutos.';
+        msg.dataset.type = 'error';
+        return;
+      }
+      if (!data.length) {
+        msg.textContent = 'Tu cuenta aún no está vinculada a una ficha. Pide al club que la active.';
+        return;
+      }
+      msg.textContent = '';
+
+      const sel = $('sel-alumno');
+      const alumnoActual = sel.value;
+      sel.replaceChildren(el('option', { value: '' }, 'Selecciona un alumno…'));
+      data.forEach((a) => sel.append(el('option', { value: a.id }, a.nombre)));
+      if (alumnoActual && data.some((a) => a.id === alumnoActual)) sel.value = alumnoActual;
+      else if (data.length === 1) sel.value = data[0].id;
+
+      const etiquetas = { pendiente: 'Pendiente', aprobado: 'Aprobado', rechazado: 'Rechazado' };
+
+      data.forEach((a) => {
+        const datos = [a.disciplina, a.nivel, a.fecha_ingreso && 'Ingreso: ' + fecha(a.fecha_ingreso)]
+          .filter(Boolean).join(' · ');
+        const lista = el('ul', { className: 'certs' });
+
+        a.certificados.forEach((c) => {
+          const detalle = el('span', {},
+            c.titulo,
+            el('span', { className: 'badge badge--' + c.estado }, etiquetas[c.estado] || c.estado),
+            el('small', {}, fecha(c.fecha)));
+          if (c.estado === 'rechazado' && c.motivo_rechazo) {
+            detalle.append(el('small', {}, 'Motivo: ' + c.motivo_rechazo + '. Puedes subirlo de nuevo.'));
+          }
+
+          const acciones = el('span', { className: 'certs__acciones' });
+          if (c.estado === 'aprobado') {
+            const boton = el('button', { className: 'btn btn--outline', type: 'button' }, 'Ver PDF');
+            boton.addEventListener('click', () => abrirCertificado(c.archivo_path, boton));
+            acciones.append(boton);
+          } else if (c.estado === 'pendiente') {
+            acciones.append(el('small', {}, 'En revisión'));
+          } else {
+            const borrar = el('button', { className: 'btn btn--outline', type: 'button' }, 'Quitar');
+            borrar.addEventListener('click', () => borrarCertificado(c, borrar));
+            acciones.append(borrar);
+          }
+          lista.append(el('li', {}, detalle, acciones));
+        });
+
+        cont.append(el('article', { className: 'ficha' },
+          el('h2', { className: 'display' }, a.nombre),
+          el('p', { className: 'ficha__datos' }, datos),
+          a.certificados.length ? lista : el('p', { className: 'vacio' }, 'Todavía no has subido certificados.')));
+      });
+    }
+
+    async function borrarCertificado(c, boton) {
+      boton.disabled = true;
+      const { error: delFile } = await db.storage.from('certificados').remove([c.archivo_path]);
+      if (delFile) {
+        boton.disabled = false;
+        $('msg-panel').textContent = 'No se pudo quitar el archivo. Intenta de nuevo.';
+        $('msg-panel').dataset.type = 'error';
+        return;
+      }
+      const { error } = await db.from('certificados').delete().eq('id', c.id);
+      boton.disabled = false;
+      if (error) {
+        $('msg-panel').textContent = 'No se pudo quitar el certificado. Intenta de nuevo.';
+        $('msg-panel').dataset.type = 'error';
+        return;
+      }
+      $('msg-panel').textContent = '';
+      await cargarPanel();
+    }
+
+    async function abrirCertificado(ruta, boton) {
+      boton.disabled = true;
+      const { data, error } = await db.storage.from('certificados').createSignedUrl(ruta, 60);
+      boton.disabled = false;
+      if (error) {
+        $('msg-panel').textContent = 'No se pudo abrir el certificado. Intenta de nuevo.';
+        $('msg-panel').dataset.type = 'error';
+        return;
+      }
+      window.open(data.signedUrl, '_blank', 'noopener');
+    }
+
+    $('form-subir').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = $('msg-subir');
+      const f = new FormData(e.target);
+      const alumno_id = String(f.get('alumno_id'));
+      const archivo = f.get('archivo');
+      const titulo = String(f.get('titulo')).trim();
+
+      if (!alumno_id) {
+        msg.textContent = 'Elige el alumno al que pertenece el certificado.';
+        msg.dataset.type = 'error';
+        return;
+      }
+      if (!titulo) {
+        msg.textContent = 'Escribe el título del certificado.';
+        msg.dataset.type = 'error';
+        return;
+      }
+      if (!archivo || !archivo.name || !/\.pdf$/i.test(archivo.name)) {
+        msg.textContent = 'Solo se aceptan archivos PDF.';
+        msg.dataset.type = 'error';
+        return;
+      }
+
+      msg.textContent = 'Subiendo…';
+      msg.dataset.type = '';
+      const seguro = archivo.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const ruta = alumno_id + '/' + Date.now() + '-' + seguro;
+      const { error: upError } = await db.storage.from('certificados').upload(ruta, archivo, {
+        contentType: 'application/pdf',
+        upsert: false,
+      });
+
+      if (upError) {
+        msg.textContent = 'No se pudo subir el archivo. Intenta de nuevo en unos minutos.';
+        msg.dataset.type = 'error';
+        return;
+      }
+
+      const { error: insError } = await db.from('certificados').insert({
+        alumno_id,
+        titulo,
+        fecha: String(f.get('fecha')) || null,
+        archivo_path: ruta,
+        estado: 'pendiente',
+      });
+
+      if (insError) {
+        await db.storage.from('certificados').remove([ruta]);
+        msg.textContent = 'No se pudo registrar el certificado. Intenta de nuevo.';
+        msg.dataset.type = 'error';
+        return;
+      }
+
+      e.target.reset();
+      msg.textContent = 'Certificado enviado. El club lo revisará y te avisará al aprobarlo.';
+      await cargarPanel();
+    });
+
+    $('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = $('msg-login');
+      const f = new FormData(e.target);
+      msg.textContent = 'Entrando…';
+      msg.dataset.type = '';
+      const { error } = await db.auth.signInWithPassword({
+        email: String(f.get('email')).trim(),
+        password: String(f.get('password')),
+      });
+      if (error) {
+        msg.textContent = 'Correo o contraseña incorrectos. Revisa los datos e intenta de nuevo.';
+        msg.dataset.type = 'error';
+      } else {
+        e.target.reset();
+        msg.textContent = '';
+      }
+    });
+
+    $('form-registro').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = $('msg-registro');
+      const f = new FormData(e.target);
+      const password = String(f.get('password'));
+      const password2 = String(f.get('password2'));
+
+      if (password !== password2) {
+        msg.textContent = 'Las contraseñas no coinciden. Revisa e intenta de nuevo.';
+        msg.dataset.type = 'error';
+        return;
+      }
+      if (password.length < 6) {
+        msg.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        msg.dataset.type = 'error';
+        return;
+      }
+      if (!$('chk-autoriza').checked) {
+        msg.textContent = 'Debes confirmar que la cuenta la usa el alumno o su representante.';
+        msg.dataset.type = 'error';
+        return;
+      }
+
+      msg.textContent = 'Creando cuenta…';
+      msg.dataset.type = '';
+      const { data, error } = await db.auth.signUp({
+        email: String(f.get('email')).trim(),
+        password,
+        options: {
+          data: {
+            nombre: String(f.get('nombre')).trim(),
+            cedula: String(f.get('cedula')).trim(),
+            disciplina: String(f.get('disciplina')).trim(),
+            nivel: String(f.get('nivel')).trim(),
+            fecha_ingreso: String(f.get('fecha_ingreso')),
+          },
+        },
+      });
+
+      if (error) {
+        msg.textContent = error.message.includes('registered')
+          ? 'Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.'
+          : 'No se pudo crear la cuenta. Revisa los datos e intenta de nuevo.';
+        msg.dataset.type = 'error';
+        return;
+      }
+
+      e.target.reset();
+      msg.dataset.type = '';
+      if (data.session) {
+        msg.textContent = '¡Listo! Tu cuenta está activa.';
+      } else {
+        msg.textContent = 'Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesión aquí. Si no te llega, mira la carpeta de spam.';
+      }
+    });
+
+    $('btn-salir').addEventListener('click', () => db.auth.signOut());
+
+    // Se dispara al abrir la página (con o sin sesión), al entrar y al salir
+    db.auth.onAuthStateChange((_evento, sesion) => mostrar(sesion));
+  </script>
+
+  <script src="assets/js/main.js?v=email-update" defer></script>
+</body>
+</html>
