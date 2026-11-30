@@ -179,6 +179,19 @@
       </p>
     </section>
 
+    <!-- Vista 1b: correo de verificación enviado -->
+    <section id="vista-verificacion" class="ficha" hidden>
+      <h1 class="display display--lg">Revisa tu correo</h1>
+      <p class="portal__lead">Te enviamos un correo de verificación a:</p>
+      <p><strong id="verif-email"></strong></p>
+      <p class="portal__lead" style="font-size:.95rem">Abre el correo y haz clic en el enlace para activar tu cuenta. Si no te llega en unos minutos, revisa la carpeta de spam o reenvíalo.</p>
+      <p class="portal__msg" id="msg-verif" role="alert"></p>
+      <div style="display:grid;gap:.75rem;max-width:22rem">
+        <button class="btn" id="btn-reenviar" type="button">Reenviar correo</button>
+        <a href="#login" id="link-ya-confirme"><strong>Ya confirmé, iniciar sesión</strong></a>
+      </div>
+    </section>
+
     <!-- Vista 2: ficha y certificados -->
     <section id="vista-panel" hidden>
       <div class="portal__top">
@@ -267,17 +280,30 @@
     const $ = (id) => document.getElementById(id);
     const vistaLogin = $('vista-login');
     const vistaRegistro = $('vista-registro');
+    const vistaVerif = $('vista-verificacion');
     const vistaPanel = $('vista-panel');
+    let verificacionPendiente = false;
+    let emailParaVerificar = '';
 
     function mostrar(sesion) {
       vistaPanel.hidden = !sesion;
-      vistaLogin.hidden = !!sesion;
+      if (sesion) {
+        verificacionPendiente = false;
+        vistaLogin.hidden = true;
+        vistaRegistro.hidden = true;
+        vistaVerif.hidden = true;
+        cargarPanel();
+        return;
+      }
+      vistaLogin.hidden = verificacionPendiente;
       vistaRegistro.hidden = true;
-      if (sesion) cargarPanel();
+      vistaVerif.hidden = !verificacionPendiente;
     }
 
     $('link-registro').addEventListener('click', (e) => {
       e.preventDefault();
+      verificacionPendiente = false;
+      vistaVerif.hidden = true;
       vistaLogin.hidden = true;
       vistaRegistro.hidden = false;
       vistaRegistro.querySelector('input')?.focus();
@@ -285,9 +311,37 @@
 
     $('link-login').addEventListener('click', (e) => {
       e.preventDefault();
+      verificacionPendiente = false;
+      vistaVerif.hidden = true;
       vistaRegistro.hidden = true;
       vistaLogin.hidden = false;
       vistaLogin.querySelector('input')?.focus();
+    });
+
+    $('link-ya-confirme').addEventListener('click', async (e) => {
+      e.preventDefault();
+      verificacionPendiente = false;
+      const { data } = await db.auth.getSession();
+      if (data.session) {
+        mostrar(data.session);
+        return;
+      }
+      vistaVerif.hidden = true;
+      vistaLogin.hidden = false;
+      vistaLogin.querySelector('input')?.focus();
+    });
+
+    $('btn-reenviar').addEventListener('click', async () => {
+      const msg = $('msg-verif');
+      msg.textContent = 'Reenviando…';
+      msg.dataset.type = '';
+      const { error } = await db.auth.resend({ type: 'signup', email: emailParaVerificar });
+      if (error) {
+        msg.textContent = 'No se pudo reenviar. Intenta de nuevo en unos minutos.';
+        msg.dataset.type = 'error';
+      } else {
+        msg.textContent = 'Correo reenviado. Revisa tu bandeja y spam.';
+      }
     });
 
     function el(tag, props = {}, ...hijos) {
@@ -487,6 +541,7 @@
       const password = String(f.get('password'));
       const password2 = String(f.get('password2'));
       const cedula = String(f.get('cedula') || '').trim();
+      const email = String(f.get('email')).trim();
 
       if (!cedula) {
         msg.textContent = 'La cédula es obligatoria.';
@@ -512,7 +567,7 @@
       msg.textContent = 'Creando cuenta…';
       msg.dataset.type = '';
       const { data, error } = await db.auth.signUp({
-        email: String(f.get('email')).trim(),
+        email,
         password,
         options: {
           data: {
@@ -539,7 +594,16 @@
       if (data.session) {
         msg.textContent = '¡Listo! Tu cuenta está activa.';
       } else {
-        msg.textContent = 'Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesión aquí. Si no te llega, mira la carpeta de spam.';
+        verificacionPendiente = true;
+        emailParaVerificar = email;
+        $('verif-email').textContent = email;
+        msg.textContent = '';
+        const msgVerif = $('msg-verif');
+        msgVerif.textContent = 'Correo enviado. Revisa tu bandeja y spam.';
+        msgVerif.dataset.type = '';
+        vistaLogin.hidden = true;
+        vistaRegistro.hidden = true;
+        vistaVerif.hidden = false;
       }
     });
 
