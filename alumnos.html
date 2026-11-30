@@ -22,6 +22,7 @@
     .portal input, .portal select {
       font: inherit; color: inherit; background: #17181d;
       border: 1px solid #34363f; border-radius: 8px; padding: .85rem 1rem;
+      width: 100%; min-width: 0;
     }
     .portal input:focus-visible, .portal select:focus-visible { outline: 2px solid #e61a23; outline-offset: 2px; }
     .portal__msg { min-height: 1.4em; margin: 0; }
@@ -44,10 +45,18 @@
     .portal__upload h2 { margin: 0 0 1rem; }
     .portal__upload form { gap: .85rem; }
     .vacio { opacity: .7; margin: 0; }
-    .form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); min-width: 0; }
     .portal__check { display: flex; align-items: flex-start; gap: .6rem; font-weight: 400; font-size: .9rem; }
     .portal__check input { margin-top: .2rem; width: auto; }
     .portal__inline { margin: 1rem 0 0 !important; font-size: .95rem; }
+    @media (max-width: 640px) {
+      .portal { padding: 6.5rem 1rem 3rem; }
+      .portal__top { flex-wrap: wrap; }
+      .ficha, .portal__upload { padding: 1rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .certs li { align-items: flex-start; }
+      .certs__acciones { width: 100%; }
+    }
     [hidden] { display: none !important; }
   </style>
 </head>

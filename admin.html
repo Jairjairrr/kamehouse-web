@@ -23,6 +23,7 @@
     .portal input, .portal select {
       font: inherit; color: inherit; background: #17181d;
       border: 1px solid #34363f; border-radius: 8px; padding: .85rem 1rem;
+      width: 100%; min-width: 0;
     }
     .portal input:focus-visible, .portal select:focus-visible { outline: 2px solid #e61a23; outline-offset: 2px; }
     .portal__msg { min-height: 1.4em; margin: 0; }
@@ -31,9 +32,10 @@
     .panel { border: 1px solid #34363f; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
     .panel h2 { margin: 0 0 .25rem; }
     .panel__hint { margin: 0 0 1.25rem; opacity: .75; font-size: .9rem; }
-    .form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); min-width: 0; }
+    .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .table { width: 100%; border-collapse: collapse; }
-    .table th, .table td { text-align: left; border-top: 1px solid #2a2c34; padding: .65rem .4rem; vertical-align: top; }
+    .table th, .table td { text-align: left; border-top: 1px solid #2a2c34; padding: .65rem .4rem; vertical-align: top; overflow-wrap: anywhere; }
     .table th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
     .cert-list { margin: .45rem 0 0; padding-left: 1.1rem; opacity: .8; }
     .badge { display: inline-block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .2rem .55rem; border-radius: 999px; border: 1px solid #34363f; }
@@ -46,6 +48,16 @@
     .review__acciones { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
     .review__acciones input { padding: .55rem .7rem; font-size: .9rem; }
     .vacio { opacity: .7; margin: 0; }
+    @media (max-width: 640px) {
+      .portal { padding: 6.5rem 1rem 3rem; }
+      .portal__top { flex-wrap: wrap; }
+      .panel { padding: 1rem; }
+      .panel__hint { font-size: .85rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .table { font-size: .85rem; }
+      .table th, .table td { padding: .55rem .3rem; }
+      .review__acciones { width: 100%; }
+    }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -334,7 +346,7 @@
           el('td', {}, el('span', { className: 'badge badge--aprobado' }, 'Administrador'))));
       });
       tabla.append(tbody);
-      cont.append(tabla);
+      cont.append(el('div', { className: 'table-wrap' }, tabla));
     }
 
     async function cargarAlumnos() {
@@ -385,7 +397,7 @@
           el('td', {}, a.certificados.length ? certs : el('span', {}, '—'))));
       });
       tabla.append(tbody);
-      cont.append(tabla);
+      cont.append(el('div', { className: 'table-wrap' }, tabla));
     }
 
     function renderPendientes(data) {
