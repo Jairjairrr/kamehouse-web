@@ -149,7 +149,7 @@
                 <input type="text" name="nombre" required>
               </label>
               <label>Cédula
-                <input type="text" name="cedula">
+                <input type="text" name="cedula" required>
               </label>
               <label>Disciplina
                 <input type="text" name="disciplina" placeholder="Kickboxing, Wushu Sanda, Box…">
@@ -487,6 +487,12 @@
       const msg = $('msg-alumno');
       const f = new FormData(e.target);
       const user_id = String(f.get('user_id')).trim();
+      const cedula = String(f.get('cedula') || '').trim();
+      if (!cedula) {
+        msg.textContent = 'La cédula es obligatoria.';
+        msg.dataset.type = 'error';
+        return;
+      }
       if (user_id && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(user_id)) {
         msg.textContent = 'El UID del usuario no tiene un formato válido.';
         msg.dataset.type = 'error';
@@ -498,7 +504,7 @@
       const { error } = await db.from('alumnos').insert({
         user_id: user_id || null,
         nombre: String(f.get('nombre')).trim(),
-        cedula: String(f.get('cedula')).trim() || null,
+        cedula,
         disciplina: String(f.get('disciplina')).trim() || null,
         nivel: String(f.get('nivel')).trim() || null,
         fecha_ingreso: String(f.get('fecha_ingreso')) || null,

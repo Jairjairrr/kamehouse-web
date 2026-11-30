@@ -154,8 +154,8 @@
           <input type="password" name="password2" autocomplete="new-password" minlength="6" required>
         </label>
         <div class="form-grid">
-          <label>Cédula (opcional)
-            <input type="text" name="cedula">
+          <label>Cédula
+            <input type="text" name="cedula" required>
           </label>
           <label>Disciplina (opcional)
             <input type="text" name="disciplina" placeholder="Kickboxing, Wushu Sanda, Box…">
@@ -486,7 +486,13 @@
       const f = new FormData(e.target);
       const password = String(f.get('password'));
       const password2 = String(f.get('password2'));
+      const cedula = String(f.get('cedula') || '').trim();
 
+      if (!cedula) {
+        msg.textContent = 'La cédula es obligatoria.';
+        msg.dataset.type = 'error';
+        return;
+      }
       if (password !== password2) {
         msg.textContent = 'Las contraseñas no coinciden. Revisa e intenta de nuevo.';
         msg.dataset.type = 'error';
@@ -511,7 +517,7 @@
         options: {
           data: {
             nombre: String(f.get('nombre')).trim(),
-            cedula: String(f.get('cedula')).trim(),
+            cedula,
             disciplina: String(f.get('disciplina')).trim(),
             nivel: String(f.get('nivel')).trim(),
             fecha_ingreso: String(f.get('fecha_ingreso')),
